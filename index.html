@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow | Smart Todo App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <p class="badge">GitHub uchun loyiha</p>
+        <h1>TaskFlow Todo App</h1>
+        <p class="hero__text">
+          Kundalik vazifalarni yozish, bajarilganlarini belgilash, filter qilish va localStorage orqali saqlab qolish uchun zamonaviy loyiha.
+        </p>
+        <div class="hero__actions">
+          <a href="#todo" class="btn btn--primary">Boshlash</a>
+          <button class="btn btn--ghost" id="themeToggle">Theme almashtirish</button>
+        </div>
+      </div>
+      <div class="hero__card">
+        <div class="preview">
+          <div class="preview__top">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview__body">
+            <div class="preview__line preview__line--lg"></div>
+            <div class="preview__line"></div>
+            <div class="preview__line"></div>
+            <div class="preview__box"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="todo">
+      <section class="panel input-panel">
+        <div>
+          <h2>Yangi vazifa qo‘shish</h2>
+          <p>Vazifa nomini yozing va ro‘yxatga qo‘shing.</p>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <input type="text" id="taskInput" placeholder="Masalan: JavaScript project tugatish" maxlength="100" />
+          <button type="submit" class="btn btn--primary">Qo‘shish</button>
+        </form>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel stats-panel">
+          <div class="stat-card">
+            <span>Jami</span>
+            <h3 id="totalTasks">0</h3>
+          </div>
+          <div class="stat-card">
+            <span>Faol</span>
+            <h3 id="activeTasks">0</h3>
+          </div>
+          <div class="stat-card">
+            <span>Bajarilgan</span>
+            <h3 id="completedTasks">0</h3>
+          </div>
+        </div>
+
+        <div class="panel controls-panel">
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">Hammasi</button>
+            <button class="filter-btn" data-filter="active">Faol</button>
+            <button class="filter-btn" data-filter="completed">Bajarilgan</button>
+          </div>
+          <button class="btn btn--danger" id="clearCompleted">Bajarilganlarni o‘chirish</button>
+        </div>
+      </section>
+
+      <section class="panel tasks-panel">
+        <div class="tasks-panel__top">
+          <h2>Vazifalar ro‘yxati</h2>
+          <p id="taskMessage">Hozircha vazifa yo‘q. Birinchi vazifani qo‘shing.</p>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
